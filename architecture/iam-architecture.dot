@@ -1,0 +1,20 @@
+digraph IAM {
+  graph [rankdir=TB, bgcolor="#ffffff", pad=0.25, nodesep=0.35, ranksep=0.58, splines=ortho,
+    label="DHATEE GLOBAL | ENTERPRISE IAM LAB\nLogical state after lifecycle testing\n\nNo business applications connected to departmental groups.",
+    labelloc=t, fontsize=19, fontname="DejaVu Sans Bold", fontcolor="#17344f"];
+  node [shape=box, style="rounded,filled", fillcolor="#f3f7fa", color="#b1c4d2", fontname="DejaVu Sans", fontsize=12, margin="0.20,0.14", fontcolor="#203448"];
+  edge [color="#7890a5", arrowsize=0.7, penwidth=1.5];
+  hr [label="Simulated HR events\nJoiner / Mover / Leaver", fillcolor="#eaf4ff", color="#86b5de"];
+  admin [label="Lab administrator\nGlobal Administrator", fillcolor="#eaf4ff", color="#86b5de"];
+  {rank=same; hr; admin}
+  tenant [label="Microsoft Entra ID Free\n7 accounts | 5 security groups\nSecurity Defaults", fillcolor="#17344f", color="#17344f", fontcolor=white, fontsize=15];
+  hr -> admin;
+  admin -> tenant;
+  groups [label="DEPARTMENTAL GROUPS\nIntended access boundaries\n\nFinance: No members\lHR: Ama\lLogistics: Kofi, Kwame\lIT: Abena\lManagement: Yaw\l", fillcolor="#edf8f3", color="#9ac5b2"];
+  role [label="DIRECTORY ROLE\nPassword Administrator\n\nAssigned directly to Abena\nLimited password-reset privilege", fillcolor="#fff4df", color="#e9bc68"];
+  offboard [label="OFFBOARDED IDENTITY\nAkosua\n\nAccount disabled\nSessions revoked (reported)\nFinance membership removed", fillcolor="#fbeeee", color="#dca5a4"];
+  {rank=same; groups; role; offboard}
+  tenant -> groups; tenant -> role; tenant -> offboard;
+  logs [label="CONTROL TEST EVIDENCE\n\nSign-in logs: MFA success and 50057 denial\nAudit logs: successful Finance group removal\nPortal: restricted internal-user creation", fillcolor="#edf8f3", color="#9ac5b2"];
+  groups -> logs [style=dashed]; role -> logs [style=dashed]; offboard -> logs [style=dashed];
+}
